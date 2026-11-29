@@ -1713,16 +1713,16 @@ h1 {
 }
 
 /* =========================================================
-   RESPONSIVO MÓVIL COMPLETO (PEGAR AL FINAL DE STYLES.CSS)
+   RESPONSIVO MÓVIL ESTILO ESCRITORIO 3 COLUMNAS COMPACTO
    ========================================================= */
 @media (max-width: 900px) {
-    /* 1. Reset general para permitir scroll natural en toda la pantalla */
+    /* 1. Reset general y scroll natural */
     html, body, body.retro-os-body {
         height: auto !important;
         min-height: 100vh !important;
         overflow-x: hidden !important;
         overflow-y: auto !important;
-        padding: 6px !important;
+        padding: 4px !important;
         display: block !important;
     }
 
@@ -1752,7 +1752,7 @@ h1 {
         width: 100% !important;
         max-width: 100% !important;
         height: auto !important;
-        min-height: 95vh !important;
+        min-height: 96vh !important;
         display: flex !important;
         flex-direction: column !important;
         overflow: visible !important;
@@ -1761,172 +1761,178 @@ h1 {
 
     /* 4. Barra superior de título */
     .window-header {
-        padding: 10px 8px !important;
+        padding: 8px 6px !important;
     }
 
     .window-title {
-        font-size: 13px !important;
+        font-size: 12px !important;
     }
 
     .win-btn {
-        width: 32px !important;
-        height: 32px !important;
-        font-size: 14px !important;
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 12px !important;
     }
 
-    /* 5. Menú de navegación con botones grandes (2x2) */
+    /* 5. Menú de pestañas compacto en la parte superior */
     .window-menu-bar {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 8px !important;
-        padding: 8px !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 4px !important;
+        padding: 6px !important;
     }
 
     .menu-items-left {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 6px !important;
-        width: 100% !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        flex: 1 !important;
     }
 
     .menu-link {
-        display: flex !important;
+        min-height: 36px !important;
+        font-size: 12px !important;
+        padding: 6px 10px !important;
+        display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        min-height: 46px !important;
-        font-size: 14px !important;
-        padding: 8px !important;
-        text-align: center !important;
     }
 
     .menu-user-info {
-        text-align: center !important;
-        font-size: 13px !important;
-        padding-top: 2px !important;
+        font-size: 11px !important;
+        padding-right: 4px !important;
     }
 
-    /* 6. Cuerpo principal: 1 columna apilada con scroll libre */
+    /* 6. CUERPO EN 3 COLUMNAS COMO ESCRITORIO:
+          Izquierda (44px) | Centro (1fr) | Derecha INVENTORY (112px) */
     .window-body {
-        display: flex !important;
-        flex-direction: column !important;
+        display: grid !important;
+        grid-template-columns: 44px minmax(0, 1fr) 112px !important;
         height: auto !important;
+        min-height: 82vh !important;
         overflow: visible !important;
+        gap: 2px !important;
+        padding: 2px !important;
+        align-items: stretch !important;
     }
 
-    /* 7. Herramientas de Paint en barra horizontal compacta */
+    /* 7. Columna Izquierda: Herramientas Paint compactas */
     .paint-tools-panel {
         width: 100% !important;
-        height: auto !important;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
+        padding: 6px 2px !important;
+        display: flex !important;
+        flex-direction: column !important;
         align-items: center !important;
-        gap: 8px !important;
-        padding: 8px !important;
-        border-right: none !important;
-        border-bottom: 2px solid #808080 !important;
+        gap: 10px !important;
     }
 
-    .tool-box-grid,
-    .color-palette-mini {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-        gap: 6px !important;
-        width: auto !important;
+    .tool-box-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 4px !important;
+        width: 100% !important;
+        justify-items: center !important;
     }
 
     .tool-btn {
-        width: 38px !important;
-        height: 38px !important;
-        font-size: 16px !important;
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 14px !important;
+        padding: 0 !important;
+    }
+
+    .color-palette-mini {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 3px !important;
+        justify-items: center !important;
     }
 
     .color-swatch {
-        width: 26px !important;
-        height: 26px !important;
+        width: 16px !important;
+        height: 16px !important;
     }
 
-    /* 8. Área central de visualización (todas las secciones) */
+    /* 8. Columna Central: Prendas, Favoritos, Añadir Item, Configuración */
     .closet-display-area,
     .closet-display-arena {
         width: 100% !important;
+        min-width: 0 !important;
         height: auto !important;
-        min-height: 450px !important;
         max-height: none !important;
-        overflow: visible !important;
-        padding: 14px 10px !important;
+        overflow-y: visible !important;
+        padding: 8px 6px !important;
     }
 
     .closet-display-arena h3,
     .closet-display-area h3 {
-        font-size: clamp(18px, 5.5vw, 24px) !important;
+        font-size: 14px !important;
         text-align: center !important;
         word-break: break-word !important;
-        margin-bottom: 14px !important;
+        margin-bottom: 10px !important;
     }
 
-    /* 9. Mi Armario: Carruseles de prendas y botones táctiles */
+    /* Carruseles de ropa en el centro */
     .closet-carrusel {
         width: 100% !important;
         height: auto !important;
         overflow: visible !important;
-        gap: 14px !important;
+        gap: 8px !important;
     }
 
     .carousel-strip {
         width: 100% !important;
-        min-height: 230px !important;
-        padding: 10px 6px !important;
+        min-height: 155px !important;
+        padding: 6px 4px !important;
+        gap: 4px !important;
     }
 
     .clothing-preview-slot {
         flex: 1 !important;
-        min-height: 200px !important;
+        min-width: 0 !important;
+        min-height: 135px !important;
     }
 
     .clothing-preview-slot img {
-        max-height: 170px !important;
-        width: auto !important;
+        max-height: 115px !important;
+        max-width: 100% !important;
         object-fit: contain !important;
     }
 
-    .carousel-arrow {
-        width: 48px !important;
-        height: 48px !important;
-        min-width: 48px !important;
-        font-size: 18px !important;
+    .slot-tag {
+        font-size: 10px !important;
     }
 
+    /* Flechas táctiles cómodas sin quitar espacio a la imagen */
+    .carousel-arrow {
+        width: 32px !important;
+        height: 36px !important;
+        min-width: 32px !important;
+        font-size: 13px !important;
+        padding: 0 !important;
+    }
+
+    /* Barra inferior AUTO DRESS y Favoritos */
     .vcr-controls-bar {
         display: flex !important;
         flex-wrap: wrap !important;
         justify-content: center !important;
-        gap: 8px !important;
-        padding: 10px 0 !important;
+        gap: 4px !important;
+        padding: 6px 0 !important;
     }
 
     .vcr-btn {
-        min-height: 48px !important;
-        padding: 10px 16px !important;
-        font-size: 14px !important;
+        min-height: 36px !important;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
     }
 
-    .btn-add-item {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        min-height: 48px !important;
-        padding: 12px 24px !important;
-        font-size: 15px !important;
-    }
-
-    /* 10. Outfits Favoritos y Mis Prendas: 1 sola tarjeta por fila */
+    /* OUTFITS FAVORITOS y MIS PRENDAS: 1 sola tarjeta por fila */
     .outfits-grid {
         display: grid !important;
         grid-template-columns: 1fr !important;
-        gap: 16px !important;
+        gap: 10px !important;
         width: 100% !important;
     }
 
@@ -1935,72 +1941,76 @@ h1 {
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 auto !important;
-        padding: 14px !important;
+        padding: 8px !important;
     }
 
-    /* 11. Formularios (Añadir Item y Configuración de Perfil) */
+    /* Formularios dentro de la columna central */
     .form-add,
     #profile-settings-form {
         width: 100% !important;
         max-width: 100% !important;
     }
 
+    .form-group label,
+    .form-group-btns label {
+        font-size: 11px !important;
+    }
+
     .form-group input,
     .form-group select,
     .form-group-btns input {
-        min-height: 46px !important;
-        font-size: 16px !important; /* Evita zoom automático en iPhone/Android */
+        min-height: 36px !important;
+        font-size: 13px !important;
         width: 100% !important;
-    }
-
-    .upload-box {
-        min-height: 150px !important;
-        padding: 16px !important;
-    }
-
-    .form-buttons {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 10px !important;
+        padding: 4px 6px !important;
     }
 
     .btn-submit {
         width: 100% !important;
-        min-height: 50px !important;
-        font-size: 15px !important;
+        min-height: 38px !important;
+        font-size: 12px !important;
+        padding: 6px !important;
     }
 
-    /* 12. Panel derecho INVENTORY -> Abajo con botones grandes */
+    /* 9. Columna Derecha: INVENTORY siempre visible a la derecha con botones grandes */
     .inventory-sidebar {
         width: 100% !important;
-        height: auto !important;
-        border-left: none !important;
-        border-top: 2px solid #808080 !important;
-        padding: 12px !important;
+        min-width: 0 !important;
+        padding: 6px 4px !important;
         display: flex !important;
         flex-direction: column !important;
-        gap: 8px !important;
+        gap: 6px !important;
+        position: sticky !important;
+        top: 6px !important;
+        align-self: start !important;
+    }
+
+    .inventory-sidebar h3 {
+        font-size: 11px !important;
+        margin-bottom: 4px !important;
     }
 
     .inv-item {
-        min-height: 50px !important;
-        font-size: 15px !important;
-        padding: 12px 14px !important;
+        min-height: 42px !important;
+        font-size: 11px !important;
+        padding: 6px 5px !important;
         display: flex !important;
         align-items: center !important;
+        line-height: 1.15 !important;
+        word-break: break-word !important;
     }
 
-    /* 13. Barra inferior de estado */
+    /* 10. Barra de estado inferior */
     .window-status-bar {
-        flex-direction: column !important;
-        gap: 8px !important;
-        text-align: center !important;
-        padding: 10px !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        padding: 8px 6px !important;
+        font-size: 11px !important;
     }
 
     .text-logout-btn {
-        min-height: 44px !important;
-        font-size: 14px !important;
-        padding: 8px 16px !important;
+        min-height: 32px !important;
+        font-size: 11px !important;
+        padding: 4px 8px !important;
     }
 }
