@@ -1,4 +1,5 @@
 // controllers/prendaController.js
+const mongoose = require('mongoose');
 const Prenda = require('../models/Prenda');
 const Outfit = require('../models/Outfit');
 const fs = require('fs');
@@ -57,19 +58,52 @@ exports.actualizarPrenda = async (req, res) => {
     }
 };
 
-// ELIMINAR PRENDA
+// ELIMINAR PRENDA Y OUTFITS QUE LA CONTENGAN (DELETE /api/prendas/:id)
 exports.eliminarPrenda = async (req, res) => {
     try {
         const { id } = req.params;
-        const prenda = await Prenda.findByIdAndDelete(id);
 
-        if (prenda && prenda.imagen) {
-            const rutaImg = path.join(__dirname, '../public', prenda.imagen);
-            if (fs.existsSync(rutaImg)) fs.unlinkSync(rutaImg);
+        const prendaEliminada = await Prenda.findByIdAndDelete(id);
+        if (!prendaEliminada) {
+            return res.status(404).json({ success: false, message: 'Prenda no encontrada' });
         }
-        res.json({ success: true, message: 'Prenda eliminada' });
+
+        const idObjeto = mongoose.Types.ObjectId.isValid(id) ? new mongoose.Types.ObjectId(id) : id;
+
+        // 1. Elimina cualquier outfit que contenga esta prenda (en 'items' o 'prendas', como ObjectId o String)
+        const resultadoOutfits = await Outfit.deleteMany({
+            $or: [
+                { items: { $in: [id, idObjeto] } },
+                { prendas: { $in: [id, idObjeto] } }
+            ]
+        });
+
+        // 2. Limpia también outfits huérfanos que ya no tengan prendas válidas
+        const todosOutfits = await Outfit.find({ usuario: prendaEliminada.usuario }).populate('items');
+        let huerfanosBorrados = 0;
+        for (const out of todosOutfits) {
+            if (!out.items || out.items.length === 0) {
+                await Outfit.findByIdAndDelete(out._id);
+                huerfanosBorrados++;
+            }
+        }
+
+        const totalBorrados = resultadoOutfits.deletedCount + huerfanosBorrados;
+
+        console.log('--- ELIMINACIÓN EN CASCADA ---');
+        console.log('Prenda borrada:', id, '| Outfits borrados:', totalBorrados);
+
+        const mensaje = totalBorrados > 0
+            ? `Prenda eliminada junto con ${totalBorrados} outfit(s) asociado(s) 🗑️`
+            : 'Prenda eliminada correctamente 🗑️';
+
+        res.json({
+            success: true,
+            message: mensaje
+        });
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Error al eliminar prenda' });
+        console.error('Error al eliminar prenda:', error);
+        res.status(500).json({ success: false, message: 'Error al eliminar la prenda' });
     }
 };
 
