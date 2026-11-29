@@ -1,0 +1,179 @@
+// controllers/prendaController.js
+const mongoose = require('mongoose');
+const Prenda = require('../models/Prenda');
+const Outfit = require('../models/Outfit');
+const fs = require('fs');
+const path = require('path');
+
+// OBTENER PRENDAS DEL USUARIO
+exports.obtenerPrendas = async (req, res) => {
+    try {
+        const { userId } = req.query;
+        if (!userId) return res.status(400).json({ success: false, message: 'Usuario no identificado' });
+
+        const prendas = await Prenda.find({ usuario: userId }).sort({ createdAt: -1 });
+        res.json({ success: true, prendas });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Error al obtener prendas' });
+    }
+};
+
+// SUBIR PRENDA VINCULADA AL USUARIO
+exports.crearPrenda = async (req, res) => {
+    try {
+        const { nombre, categoria, color, userId } = req.body;
+        if (!userId) return res.status(400).json({ success: false, message: 'Sesión no válida' });
+        if (!req.file) return res.status(400).json({ success: false, message: 'Debes seleccionar una imagen' });
+
+        const nuevaPrenda = new Prenda({
+            usuario: userId,
+            nombre,
+            categoria,
+            color: color.toLowerCase(),
+            imagen: `/img/${req.file.filename}`
+        });
+
+        await nuevaPrenda.save();
+        res.status(201).json({ success: true, message: 'Prenda añadida a tu clóset', prenda: nuevaPrenda });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Error al guardar la prenda' });
+    }
+};
+
+// MODIFICAR PRENDA
+exports.actualizarPrenda = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const datos = {
+            nombre: req.body.nombre,
+            categoria: req.body.categoria,
+            color: req.body.color?.toLowerCase()
+        };
+        if (req.file) datos.imagen = `/img/${req.file.filename}`;
+
+        const prenda = await Prenda.findByIdAndUpdate(id, datos, { new: true });
+        res.json({ success: true, message: 'Prenda actualizada', prenda });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Error al actualizar prenda' });
+    }
+};
+
+// ELIMINAR PRENDA Y OUTFITS QUE LA CONTENGAN (DELETE /api/prendas/:id)
+exports.eliminarPrenda = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const prendaEliminada = await Prenda.findByIdAndDelete(id);
+        if (!prendaEliminada) {
+            return res.status(404).json({ success: false, message: 'Prenda no encontrada' });
+        }
+
+        const idObjeto = mongoose.Types.ObjectId.isValid(id) ? new mongoose.Types.ObjectId(id) : id;
+
+        // 1. Elimina cualquier outfit que contenga esta prenda (en 'items' o 'prendas', como ObjectId o String)
+        const resultadoOutfits = await Outfit.deleteMany({
+            $or: [
+                { items: { $in: [id, idObjeto] } },
+                { prendas: { $in: [id, idObjeto] } }
+            ]
+        });
+
+        // 2. Limpia también outfits huérfanos que ya no tengan prendas válidas
+        const todosOutfits = await Outfit.find({ usuario: prendaEliminada.usuario }).populate('items');
+        let huerfanosBorrados = 0;
+        for (const out of todosOutfits) {
+            if (!out.items || out.items.length === 0) {
+                await Outfit.findByIdAndDelete(out._id);
+                huerfanosBorrados++;
+            }
+        }
+
+        const totalBorrados = resultadoOutfits.deletedCount + huerfanosBorrados;
+
+        console.log('--- ELIMINACIÓN EN CASCADA ---');
+        console.log('Prenda borrada:', id, '| Outfits borrados:', totalBorrados);
+
+        const mensaje = totalBorrados > 0
+            ? `Prenda eliminada junto con ${totalBorrados} outfit(s) asociado(s) 🗑️`
+            : 'Prenda eliminada correctamente 🗑️';
+
+        res.json({
+            success: true,
+            message: mensaje
+        });
+    } catch (error) {
+        console.error('Error al eliminar prenda:', error);
+        res.status(500).json({ success: false, message: 'Error al eliminar la prenda' });
+    }
+};
+
+// GUARDAR OUTFIT (POST /api/prendas/outfits)
+exports.guardarOutfit = async (req, res) => {
+    try {
+        const { userId, usuario, items, tipo, nombre } = req.body;
+
+        const nuevoOutfit = new Outfit({
+            usuario: usuario || userId,
+            nombre: nombre && nombre.trim() !== '' ? nombre.trim() : `Outfit (${items.length} prendas)`,
+            tipo: tipo || 'favorito',
+            items
+        });
+
+        await nuevoOutfit.save();
+        res.status(201).json({
+            success: true,
+            message: 'Outfit guardado en Favoritos 💖',
+            outfit: nuevoOutfit
+        });
+    } catch (error) {
+        console.error('Error al guardar outfit:', error);
+        res.status(500).json({ success: false, message: 'Error al guardar el outfit' });
+    }
+};
+
+// OBTENER OUTFITS DEL USUARIO (FILTRADOS POR TIPO)
+exports.obtenerOutfits = async (req, res) => {
+    try {
+        const { userId, tipo } = req.query;
+        if (!userId) return res.status(400).json({ success: false, message: 'Usuario no identificado' });
+
+        const filtro = { usuario: userId };
+        if (tipo) filtro.tipo = tipo;
+
+        const outfits = await Outfit.find(filtro).populate('items').sort({ createdAt: -1 });
+        res.json({ success: true, outfits });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Error al obtener combinaciones' });
+    }
+};
+
+// MODIFICAR OUTFIT (PUT /api/prendas/outfits/:id)
+exports.actualizarOutfit = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const datos = {
+            items: req.body.items,
+            tipo: req.body.tipo || 'favorito'
+        };
+
+        if (req.body.nombre && req.body.nombre.trim() !== '') {
+            datos.nombre = req.body.nombre.trim();
+        }
+
+        const outfit = await Outfit.findByIdAndUpdate(id, datos, { new: true });
+        res.json({ success: true, message: 'Outfit actualizado ✨', outfit });
+    } catch (error) {
+        console.error('Error al actualizar outfit:', error);
+        res.status(500).json({ success: false, message: 'Error al actualizar outfit' });
+    }
+};
+
+// ELIMINAR COMBINACIÓN
+exports.eliminarOutfit = async (req, res) => {
+    try {
+        await Outfit.findByIdAndDelete(req.params.id);
+        res.json({ success: true, message: 'Combinación eliminada' });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Error al eliminar combinación' });
+    }
+};

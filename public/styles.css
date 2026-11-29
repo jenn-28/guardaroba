@@ -1,0 +1,1765 @@
+/* Importar fuente Y2K Pop (Syne) y fuente de cuerpo limpia */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    /* Fondo rosa pastel muy suave de ambiente Y2K */
+    background-color: #ffe6f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Tarjeta Principal */
+#root {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 1200px;
+    height: 90vh;
+    background-color: #ffffff;
+    border-radius: 32px;
+    overflow: hidden;
+    /* Sombra difuminada con un toque de rosa fucsia */
+    box-shadow: 0 20px 40px rgba(233, 30, 99, 0.12);
+    border: 3px solid #ffb6c1;
+}
+
+/* Columna Izquierda */
+.auth-container {
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    background-color: #fff9fb;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    background: #e91e63; /* Rosa chicle Y2K */
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(233, 30, 99, 0.3);
+}
+
+.logo-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 750;
+    font-size: 23px;
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+}
+
+.top-auth-switch {
+    font-size: 13px;
+    color: #666;
+}
+
+.nav-switch-btn {
+    background: none;
+    border: none;
+    font-weight: 700;
+    color: #e91e63;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: 4px;
+}
+
+/* Cuerpo de Contenido */
+.content-body {
+    max-width: 380px;
+    margin: 20px auto;
+    width: 100%;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c2185b;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    font-weight: 750;
+}
+
+.description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+/* Intros dinámicos */
+.intro-register, .intro-login {
+    display: none;
+}
+.intro-register.active-intro, .intro-login.active-intro {
+    display: block;
+}
+
+/* Selector de Pestañas estilo Pastilla (Pill) con tonos Y2K */
+.tab-container {
+    display: flex;
+    background-color: #ffe4e8;
+    border-radius: 20px;
+    padding: 5px;
+    margin-bottom: 24px;
+    border: 1px solid #ffccd5;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #777;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.tab-btn.active {
+    background-color: #ffffff;
+    color: #e91e63;
+    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.12);
+}
+
+/* Formulario */
+.auth-form {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-form.active {
+    display: flex;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+}
+
+.form-group input {
+    padding: 12px 14px;
+    border: 2px solid #f3d1d8;
+    background-color: #fff;
+    border-radius: 14px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #e91e63;
+}
+
+/* Contenedor del Password (Ojo) */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px; /* Espacio para el icono del ojo */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: #888;
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: #e91e63;
+}
+
+.terms-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #666;
+    margin: 4px 0;
+}
+
+.terms-group a {
+    color: #e91e63;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.submit-btn {
+    padding: 14px;
+    background-color: #1a1a1a;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #e91e63; /* Cambia a tono rosa chicle al pasar el cursor */
+}
+
+/* Divisor y Botón Google */
+.divider {
+    text-align: center;
+    border-bottom: 1px solid #f3d1d8;
+    line-height: 0.1em;
+    margin: 15px 0;
+}
+
+.divider span {
+    background: #fff9fb;
+    padding: 0 10px;
+    font-size: 11px;
+    color: #aaa;
+    font-weight: 600;
+}
+
+.btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    background: white;
+    border: 2px solid #f3d1d8;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-google:hover {
+    background-color: #fff0f3;
+}
+
+/* Footer */
+.footer {
+    display: flex;
+    gap: 15px;
+    font-size: 11px;
+    color: #bbb;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.footer a {
+    color: #bbb;
+    text-decoration: none;
+}
+
+/* Columna Derecha (Imagen de fondo estética armario / Y2K) */
+.hero-image {
+    background: url('img/img_logeo.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    position: relative;
+}
+
+.hero-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(233, 30, 99, 0.25), transparent);
+}
+
+.testimonial-card {
+    background: rgba(26, 26, 26, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 24px;
+    border-radius: 20px;
+    color: white;
+    z-index: 1;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+}
+
+.testimonial-card .tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ff85a1;
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.testimonial-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.testimonial-card .author {
+    font-size: 11px;
+    color: #ffccd5;
+}
+
+/* Contenedor flotante en la esquina superior derecha */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Estilo base de la notificación */
+.toast {
+    background: #fff0f5;
+    border: 2px solid #e91e63;
+    color: #333;
+    padding: 14px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(233, 30, 99, 0.25);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 250px;
+    max-width: 350px;
+    animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+}
+
+/* Variación para errores */
+.toast.error {
+    background: #ffe4e8;
+    border-color: #d32f2f;
+    color: #a80000;
+    box-shadow: 0 6px 16px rgba(211, 47, 47, 0.2);
+}
+
+/* Variación para éxito */
+.toast.success {
+    background: #f3ffe3;
+    border-color: #4caf50;
+    color: #2e7d32;
+    box-shadow: 0 6px 16px rgba(76, 175, 80, 0.2);
+}
+
+/* Animaciones de entrada y salida */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/*Style para dashboard.html*/
+/* Estilos generales para el Dashboard Retro OS */
+/* Barra de menú superior mejorada */
+.window-menu-bar {
+    background: #f0f0f0;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-bottom: 2px solid #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.menu-items-left {
+    display: flex;
+    gap: 20px;
+}
+
+.menu-link {
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.menu-link:hover, .menu-link.active {
+    background: #d81b60;
+    color: white;
+}
+
+.menu-user-info {
+    font-size: 12px;
+    color: #ad1457;
+    font-weight: bold;
+}
+
+/* Botón de cerrar sesión en el footer */
+.text-logout-btn {
+    background: transparent;
+    border: none;
+    color: #d81b60;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: underline;
+    font-size: 11px;
+}
+
+.text-logout-btn:hover {
+    color: #ad1457;
+}
+
+/* Estilo especial para el botón de Like / Favoritos en la barra VCR */
+.vcr-btn.fav-btn {
+    font-size: 16px;
+    padding: 2px 8px;
+    background: #fff;
+    border: 1px outset #fff;
+    transition: transform 0.1s ease;
+}
+
+.vcr-btn.fav-btn:active {
+    transform: scale(0.9);
+}
+
+/*ventana dashboard.html estilo retro OS*/
+.retro-os-body {
+    background-color: #fce4ec; /* Fondo rosa pastel suave */
+    background-image: radial-gradient(#f8bbd0 15%, transparent 16%), radial-gradient(#f8bbd0 15%, transparent 16%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Ventana principal estilo aplicación Windows clásica */
+.retro-window {
+    width: 95vw;
+    max-width: 1100px;
+    height: 90vh;
+    background: #eceff1;
+    border: 3px solid #fff;
+    outline: 2px solid #888;
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+/* Barra superior de la ventana */
+.window-header {
+    background: linear-gradient(90deg, #d81b60, #ad1457);
+    color: white;
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+}
+
+.window-title-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.win-btn {
+    background: #e0e0e0;
+    border: 2px outset #fff;
+    width: 22px;
+    height: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.win-btn.close {
+    background: #e57373;
+    color: white;
+}
+
+.win-btn:active {
+    border-style: inset;
+}
+
+/* Barra de menús estilo Paint */
+.window-menu-bar {
+    background: #f0f0f0;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    gap: 15px;
+    color: #333;
+}
+
+/* Cuerpo interno de la aplicación */
+.window-body {
+    display: grid;
+    grid-template-columns: 70px 1fr 220px;
+    flex: 1;
+    background: #c0c0c0;
+    gap: 2px;
+    padding: 2px;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .window-body {
+        grid-template-columns: 1fr;
+    }
+    .paint-tools-panel, .inventory-sidebar {
+        display: none;
+    }
+}
+
+/* Panel izquierdo de herramientas tipo Paint */
+.paint-tools-panel {
+    background: #eceff1;
+    border: 2px inset #fff;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.tool-box-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+}
+
+.tool-btn {
+    width: 24px;
+    height: 24px;
+    background: #e0e0e0;
+    border: 1px solid #888;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tool-btn:hover, .tool-btn.active {
+    background: #f8bbd0;
+    border-color: #d81b60;
+}
+
+.color-palette-mini {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+}
+
+.color-swatch {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #333;
+    cursor: pointer;
+}
+
+/* Área central de visualización (Estilo Clueless VCR) */
+.closet-display-area {
+    background: #fff;
+    border: 2px inset #888;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    position: relative;
+}
+
+.carousel-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fce4ec;
+    padding: 6px 15px;
+    border: 2px solid #d81b60;
+    border-radius: 4px;
+    width: 90%;
+    justify-content: space-between;
+}
+
+.carousel-arrow {
+    background: #d81b60;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.clothing-preview-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+}
+
+.slot-tag {
+    font-size: 10px;
+    font-family: 'Syne', sans-serif;
+    color: #ad1457;
+    font-weight: 700;
+}
+
+.item-card-mini {
+    font-size: 28px;
+}
+
+/* Escenario del Avatar / Maniquí */
+.avatar-stage {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.avatar-frame {
+    width: 180px;
+    height: 240px;
+    background: #f8bbd0;
+    border: 3px dashed #d81b60;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: inset 0 0 10px rgba(216, 27, 96, 0.2);
+}
+
+.pixel-avatar-placeholder span {
+    font-size: 40px;
+}
+
+.pixel-avatar-placeholder p {
+    font-size: 10px;
+    font-family: 'Syne', sans-serif;
+    color: #880e4f;
+    margin-top: 5px;
+}
+
+/* Barra de controles VCR inferior */
+.vcr-controls-bar {
+    display: flex;
+    gap: 5px;
+    background: #ddd;
+    padding: 5px 10px;
+    border: 1px solid #999;
+}
+
+.vcr-btn {
+    background: #e0e0e0;
+    border: 1px outset #fff;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.vcr-btn.active-play {
+    background: #d81b60;
+    color: white;
+}
+
+/* Barra lateral derecha de inventario */
+.inventory-sidebar {
+    background: #eceff1;
+    border: 2px inset #fff;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.inventory-sidebar h3 {
+    font-size: 12px;
+    font-family: 'Syne', sans-serif;
+    color: #333;
+    border-bottom: 2px solid #d81b60;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+}
+
+.inv-item {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.inv-item:hover {
+    background: #f8bbd0;
+    border-color: #d81b60;
+    transform: translateX(3px);
+}
+
+.inv-item.special {
+    background: #d81b60;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Barra de estado inferior */
+.window-status-bar {
+    background: #e0e0e0;
+    border-top: 1px solid #888;
+    padding: 4px 8px;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    color: #444;
+}
+
+/* --- Contenedor Principal --- */
+.closet-display-arena.addItem {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Permite que el scroll empiece desde arriba */
+  width: 100%;
+  height: 100%;
+  padding: .2rem;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* Contenedor base para las nuevas vistas <main> */
+.closet-display-arena.savedOutfits,
+.closet-display-arena.favoriteOutfits,
+.closet-display-arena.profileSettings {
+    background: #fff;
+    border: 2px inset #888;
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Scrollbar personalizada al estilo Y2K */
+.closet-display-arena.addItem::-webkit-scrollbar {
+  width: 8px;
+}
+.closet-display-arena.addItem::-webkit-scrollbar-track {
+  background: #ffe8f0;
+}
+.closet-display-arena.addItem::-webkit-scrollbar-thumb {
+  background: #f05c92;
+  border-radius: 10px;
+}
+/* Scrollbar Y2K compartida para todas las vistas nuevas */
+.closet-display-arena.savedOutfits::-webkit-scrollbar,
+.closet-display-arena.favoriteOutfits::-webkit-scrollbar,
+.closet-display-arena.profileSettings::-webkit-scrollbar {
+    width: 8px;
+}
+
+.closet-display-arena.savedOutfits::-webkit-scrollbar-track,
+.closet-display-arena.favoriteOutfits::-webkit-scrollbar-track,
+.closet-display-arena.profileSettings::-webkit-scrollbar-track {
+    background: #ffe8f0;
+}
+
+.closet-display-arena.savedOutfits::-webkit-scrollbar-thumb,
+.closet-display-arena.favoriteOutfits::-webkit-scrollbar-thumb,
+.closet-display-arena.profileSettings::-webkit-scrollbar-thumb {
+    background: #f05c92;
+    border-radius: 10px;
+}
+
+/* Títulos de sección estilo Pop/Bubble Y2K */
+.savedOutfits h3,
+.favoriteOutfits h3,
+.profileSettings h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #ff4292;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 3px dashed #f8e569;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+/* Card del Formulario - Estilo Ventana/Papel Y2K */
+.form-add {
+  background: #ffe8f0; /* Fondo rosa pastel de la interfaz */
+  border: 3px solid #fdefb6; /* Borde amarillo exterior */
+  padding: 2rem;
+  width: 100%;
+  max-width: match-parent; /* Ancho ajustado para abarcar mejor el área */
+  box-shadow: -4px 4px 0px #fd649c, 4px -4px 0px #ffeda5;
+  color: #d81b60;
+  font-family: 'Syne', sans-serif;
+  box-sizing: border-box;
+  margin: auto 0; /* Centra verticalmente si hay espacio de sobra */
+}
+
+/* Título estilo Pop/Bubble Y2K */
+.form-add h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+  text-align: center;
+  color: #ff4292;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 3px dashed #f8e569;
+  padding-bottom: 0.75rem;
+}
+
+/* --- Grupos de Campos (Inputs & Selects) --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  color: #d81b60;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group input[type="text"],
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  border: 2px solid #ff4292;
+  border-radius: 12px;
+  color: #4a154b;
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.25s ease;
+  box-shadow: 3px 3px 0px #ffe5ec;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus {
+  border-color: #f8f66c;
+  box-shadow: 0 0 0 4px rgba(255, 239, 68, 0.6), 3px 3px 0px #ff4292;
+  background-color: #fffde7;
+}
+
+/* Selector de Color estilo Y2K */
+.form-group input[type="color"] {
+  -webkit-appearance: none;
+  border: 2px solid #ff4292;
+  border-radius: 12px;
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+  background-color: #ffffff;
+  padding: 4px;
+}
+
+.form-group input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-group input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 8px;
+}
+
+/* --- Área de Carga de la Imagen (Upload Box) --- */
+.upload-box {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border: 3px dashed #ff4292;
+  border-radius: 16px;
+  background-color: #fff0f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 10px rgba(255, 66, 146, 0.15);
+}
+
+.upload-box:hover {
+  border-color: #ffd93d;
+  background-color: #fffde7;
+  box-shadow: 0 0 12px rgba(248, 224, 130, 0.8);
+}
+
+/* Input transparente */
+.file-input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.upload-content {
+  text-align: center;
+  color: #d81b60;
+  pointer-events: none;
+}
+
+.upload-icon {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 0.25rem;
+  filter: drop-shadow(2px 2px 0px #ffd93d);
+}
+
+.upload-content p {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Imagen de Vista Previa */
+.image-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* --- Botón Chic / Clueless --- */
+.form-buttons {
+  margin-top: 1.2rem;
+}
+
+.btn-submit{
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #f774aa 0%, #f38bbd 50%, #f5bfe0 100%);
+  color: #ffffff;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  border: 2px solid #ffffff;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #ff8ce4;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  transition: all 0.2s ease;
+  margin: 2%;
+}
+
+.btn-submit:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #ff8ce4;
+  background: linear-gradient(135deg, #f5bfe0 0%, #f774aa 100%);
+}
+
+.btn-submit:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #4a154b;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- 1. Grid de Combinaciones y Favoritos --- */
+.outfits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 tarjetas por renglón */
+    gap: 16px;
+    padding: 6px;
+    width: 100%;
+    align-items: start;
+}
+
+.outfit-card {
+    background: #ffe8f0;
+    border: 3px solid #fdefb6;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: -3px 3px 0px #fd649c, 3px -3px 0px #ffeda5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.outfit-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: -5px 5px 0px #d81b60, 4px -4px 0px #ffeda5;
+}
+
+/* Tarjeta cuadrada en vista normal */
+.outfit-card:not(.expanded) {
+    aspect-ratio: 1 / 1; /* Fuerza forma cuadrada */
+    width: 100%;
+    min-width: 0;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+/* Contenedor interno de imagen ajustado al cuadro */
+.outfit-card:not(.expanded) .outfit-items-preview.single-item-preview {
+    flex: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 8px;
+}
+
+.outfit-card:not(.expanded) .outfit-items-preview.single-item-preview img {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Para que el nombre largo no desborde la tarjeta cuadrada */
+.outfit-card:not(.expanded) .outfit-card-footer span:first-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 68%;
+}
+
+.outfit-items-preview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+    background: #ffffff;
+    border: 2px solid #ff4292;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.outfit-items-preview img {
+    width: 100%;
+    height: 75px;
+    object-fit: contain;
+    background: #fff9fb;
+    border-radius: 6px;
+    border: 1px solid #f8bbd0;
+    padding: 2px;
+}
+
+.outfit-card-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ad1457;
+}
+
+.btn-delete-outfit {
+    background: #ffffff;
+    border: 1.5px solid #d81b60;
+    color: #d81b60;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-delete-outfit:hover {
+    background: #d81b60;
+    color: #ffffff;
+}
+
+/* Mensaje cuando no hay outfits guardados */
+.outfits-grid p,
+.savedOutfits > p,
+.favoriteOutfits > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: #fff0f5;
+    border: 2px dashed #ff4292;
+    border-radius: 14px;
+    padding: 2rem;
+    color: #ad1457;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* --- 2. Panel de Configuración de Perfil --- */
+#profile-settings-form {
+    background: #ffe8f0;
+    border: 3px solid #fdefb6;
+    padding: 1.8rem;
+    max-width: 520px;
+    margin: 0 auto;
+    box-shadow: -4px 4px 0px #fd649c, 4px -4px 0px #ffeda5;
+}
+
+#profile-settings-form input[type="email"],
+#profile-settings-form input[type="password"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: #ffffff;
+    border: 2px solid #ff4292;
+    border-radius: 12px;
+    color: #4a154b;
+    font-size: 0.95rem;
+    font-weight: 600;
+    outline: none;
+    transition: all 0.25s ease;
+    box-shadow: 3px 3px 0px #ffe5ec;
+}
+
+#profile-settings-form input[type="email"]:focus,
+#profile-settings-form input[type="password"]:focus {
+    border-color: #f8f66c;
+    box-shadow: 0 0 0 4px rgba(255, 239, 68, 0.6), 3px 3px 0px #ff4292;
+    background-color: #fffde7;
+}
+
+/* Contenedor de botones en Ajustes de Perfil */
+#profile-settings-form .form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+
+#profile-settings-form .form-buttons .btn-submit {
+    flex: 1;
+    font-size: 0.95rem;
+    padding: 0.85rem 1rem;
+}
+
+/* Estilo del botón Eliminar Perfil */
+.btn-submit.btn-delete,
+.btn-sumbmit.btn-delete {
+    background: linear-gradient(135deg, #ff5252 0%, #c62828 100%);
+    color: #ffffff;
+    box-shadow: 4px 4px 0px #4a154b;
+}
+
+.btn-submit.btn-delete:hover,
+.btn-sumbmit.btn-delete:hover {
+    background: linear-gradient(135deg, #d32f2f 0%, #8e0000 100%);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #4a154b;
+}
+
+/* --- 3. Estados Interactivos del Armario, Filtros y Categorías --- */
+
+/* Categoría desactivada en el sidebar derecho (cuando se oculta su carrusel) */
+.inv-item.inactive-category {
+    background: #e0e0e0;
+    color: #888;
+    border-style: dashed;
+    opacity: 0.65;
+    text-decoration: line-through;
+}
+
+/* Contenedor de los carruseles dentro del main principal */
+.closet-carrusel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+/* Botones de editar y eliminar dentro de la tarjeta del carrusel */
+.item-card-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 95px;
+    padding: 4px 28px;
+}
+
+.item-card-mini img {
+    max-height: 95px;
+    max-width: 140px;
+    object-fit: contain;
+    filter: drop-shadow(2px 3px 0px rgba(216, 27, 96, 0.2));
+}
+
+.btn-edit-item,
+.btn-del-item {
+    background: #ffffff;
+    border: 1.5px solid #d81b60;
+    border-radius: 6px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 1px 1px 0px #fd649c;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-edit-item:hover {
+    background: #fffde7;
+    transform: scale(1.1);
+}
+
+.btn-del-item:hover {
+    background: #ffcdd2;
+    transform: scale(1.1);
+}
+
+/* Mensaje cuando el armario está vacío */
+.no-items-message {
+    text-align: center;
+    background: #ffe8f0;
+    border: 3px dashed #ff4292;
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    margin: auto;
+    box-shadow: -4px 4px 0px #fd649c;
+}
+
+.no-items-message h4 {
+    font-family: 'Syne', sans-serif;
+    color: #ad1457;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.no-items-message .btn-add-item {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    background: linear-gradient(135deg, #f774aa 0%, #d81b60 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    border-radius: 25px;
+    border: 2px solid #fff;
+    box-shadow: 3px 3px 0px #ff8ce4;
+    transition: transform 0.2s ease;
+}
+
+.no-items-message .btn-add-item:hover {
+    transform: translate(-2px, -2px);
+}
+
+/* Minibotones de Editar y Eliminar en tarjetas de Outfits */
+.outfit-card-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+    z-index: 5;
+}
+
+.btn-edit-outfit,
+.btn-del-outfit {
+    background: #ffffff;
+    border: 1.5px solid #d81b60;
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 11px;
+    box-shadow: 1px 1px 0px #fd649c;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-edit-outfit:hover {
+    background: #fffde7;
+    transform: scale(1.1);
+}
+
+.btn-del-outfit:hover {
+    background: #ffcdd2;
+    transform: scale(1.1);
+}
+
+/* Tarjeta expandida a pantalla completa (Al hacer clic) */
+.outfit-card {
+    cursor: zoom-in;
+}
+
+.outfit-card.expanded {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9998;
+    background: rgba(26, 26, 26, 0.85);
+    backdrop-filter: blur(6px);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    cursor: zoom-out;
+    transform: none !important;
+}
+
+.outfit-card.expanded .outfit-items-preview {
+    max-width: 650px;
+    width: 90%;
+    max-height: 75vh;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 20px;
+    background: #ffe8f0;
+    border: 4px solid #fdefb6;
+    box-shadow: -6px 6px 0px #fd649c, 6px -6px 0px #ffeda5;
+}
+
+.outfit-card.expanded .outfit-items-preview img {
+    height: 200px;
+    background: #ffffff;
+}
+
+.outfit-card.expanded .outfit-card-footer {
+    max-width: 650px;
+    width: 90%;
+    background: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.outfit-card.expanded .outfit-card-actions {
+    top: 24px;
+    right: 24px;
+}
+
+.outfit-card.expanded .btn-edit-outfit,
+.outfit-card.expanded .btn-del-outfit {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+}
+
+/*Tarjetas de prenda individual*/
+.outfit-items-preview.single-item-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 165px;
+    padding: 12px;
+}
+
+.outfit-items-preview.single-item-preview img {
+    width: 100%;
+    height: 100%;
+    max-height: 140px;
+    object-fit: contain;
+    border: none;
+    background: transparent;
+}
+
+/* Vista expandida a pantalla completa para prenda individual */
+.outfit-card.expanded .outfit-items-preview.single-item-preview {
+    max-width: 500px;
+    height: 380px;
+    padding: 24px;
+}
+
+.outfit-card.expanded .outfit-items-preview.single-item-preview img {
+    max-height: 330px;
+}
+
+/* LOGOS GIGANTES LATERALES (DETRÁS DE LA VENTANA Y OCULTOS EN MÓVIL) */
+
+/* Asegura que la ventana principal siempre esté por encima */
+.retro-window {
+    position: relative;
+    z-index: 10;
+}
+
+.bg-side-logo {
+    position: fixed;
+    top: 50%;
+    width: 340px; /* Tamaño grande */
+    height: auto;
+    object-fit: contain;
+    z-index: 1; /* Queda por debajo de .retro-window (z-index: 10) */
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(4px 6px 0px rgba(216, 27, 96, 0.22));
+}
+
+.bg-side-logo.left {
+    left: -20px;
+    transform: translateY(-50%) rotate(-10deg);
+}
+
+.bg-side-logo.right {
+    right: -20px;
+    transform: translateY(-50%) rotate(10deg);
+}
+
+/* =========================================================
+   DISTRIBUCIÓN PROPORCIONAL DE CARRUSELES EN EL ARMARIO
+   ========================================================= */
+
+/* El área central y el contenedor de carruseles ocupan el 100% del alto */
+.closet-display-area {
+    height: 100%;
+    overflow: hidden;
+}
+
+.closet-carrusel {
+    flex: 1;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    padding: 4px 0;
+}
+
+/* Cada carrusel visible se reparte el espacio disponible en partes iguales */
+.carousel-strip {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 92%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+}
+
+/* El slot interno y la tarjeta crecen proporcionalmente con la caja */
+.clothing-preview-slot {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-card-mini {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 32px;
+}
+
+/* La imagen escala dinámicamente según el tamaño de la sección */
+.item-card-mini img {
+    width: auto;
+    height: 100%;
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(2px 3px 0px rgba(216, 27, 96, 0.2));
+}
+
+/* La barra VCR inferior conserva su tamaño fijo sin encogerse */
+.vcr-controls-bar {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* =========================================================
+   ESTADOS DE PERMISOS PARA ROL INVITADO
+   ========================================================= */
+
+.inv-item.disabled-limit,
+.btn-add-item.disabled-limit,
+.vcr-btn.disabled-role {
+    opacity: 0.45;
+    cursor: not-allowed !important;
+    background: #e0e0e0 !important;
+    color: #777 !important;
+    border-color: #bbb !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.guest-badge {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* En móvil o pantallas pequeñas desaparecen para no estorbar */
+@media (max-width: 900px) {
+    .bg-side-logo {
+        display: none;
+    }
+}
+
+/* Adaptación a Teléfonos Celulares (Responsivo) */
+@media (max-width: 900px) {
+    #root {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 90vh;
+    }
+
+    .hero-image {
+        display: none; /* Oculta la imagen en teléfonos para priorizar el formulario */
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    .auth-container {
+        padding: 20px;
+    }
+
+}
+
+/* Adaptación a celular: 1 tarjeta por renglón */
+@media (max-width: 768px) {
+    .outfits-grid {
+        grid-template-columns: 1fr; /* 1 tarjeta por renglón en celular */
+        gap: 14px;
+    }
+
+    .outfit-card:not(.expanded) {
+        max-width: 340px;
+        margin: 0 auto;
+    }
+}
+
+
+/* =========================================================
+   MODALES TIPO SWEETALERT Y2K / RETRO-OS
+   ========================================================= */
+
+.y2k-swal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 26, 26, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    animation: fadeInOverlay 0.2s ease;
+}
+
+.y2k-swal-box {
+    background: #ffe8f0;
+    border: 3px solid #fdefb6;
+    border-radius: 18px;
+    box-shadow: -5px 5px 0px #fd649c, 5px -5px 0px #ffeda5;
+    width: 100%;
+    max-width: 390px;
+    padding: 24px 20px;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    animation: popInModal 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.y2k-swal-icon {
+    font-size: 2.6rem;
+    margin-bottom: 8px;
+    display: block;
+    filter: drop-shadow(2px 2px 0px #ff8ce4);
+}
+
+.y2k-swal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #d81b60;
+    margin-bottom: 8px;
+}
+
+.y2k-swal-text {
+    font-size: 0.92rem;
+    color: #4a154b;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+.y2k-swal-input {
+    width: 100%;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 2px solid #ff4292;
+    border-radius: 12px;
+    color: #4a154b;
+    font-size: 0.95rem;
+    font-weight: 600;
+    outline: none;
+    margin-bottom: 18px;
+    box-shadow: 3px 3px 0px #ffe5ec;
+}
+
+.y2k-swal-input:focus {
+    border-color: #f8f66c;
+    box-shadow: 0 0 0 3px rgba(255, 239, 68, 0.7), 3px 3px 0px #ff4292;
+}
+
+.y2k-swal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.y2k-swal-btn {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 25px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.y2k-swal-btn:hover {
+    transform: translate(-1px, -1px);
+}
+
+.y2k-swal-btn.confirm {
+    background: linear-gradient(135deg, #f774aa 0%, #d81b60 100%);
+    color: #ffffff;
+    box-shadow: 3px 3px 0px #ff8ce4;
+}
+
+.y2k-swal-btn.confirm.danger {
+    background: linear-gradient(135deg, #ff5252 0%, #c62828 100%);
+    box-shadow: 3px 3px 0px #4a154b;
+}
+
+.y2k-swal-btn.cancel {
+    background: #ffffff;
+    color: #ad1457;
+    border: 2px solid #ff4292;
+    box-shadow: 3px 3px 0px #f8bbd0;
+}
+
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popInModal {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
