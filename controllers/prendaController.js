@@ -18,24 +18,28 @@ exports.obtenerPrendas = async (req, res) => {
     }
 };
 
-// SUBIR PRENDA VINCULADA AL USUARIO
+// SUBIR PRENDA VINCULADA AL USUARIO (PERMANENTE EN MONGODB)
 exports.crearPrenda = async (req, res) => {
     try {
         const { nombre, categoria, color, userId } = req.body;
         if (!userId) return res.status(400).json({ success: false, message: 'Sesión no válida' });
         if (!req.file) return res.status(400).json({ success: false, message: 'Debes seleccionar una imagen' });
 
+        // Convertir archivo a cadena Base64 permanente
+        const imagenBase64 = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+
         const nuevaPrenda = new Prenda({
             usuario: userId,
             nombre,
             categoria,
             color: color.toLowerCase(),
-            imagen: `/img/${req.file.filename}`
+            imagen: imagenBase64
         });
 
         await nuevaPrenda.save();
         res.status(201).json({ success: true, message: 'Prenda añadida a tu clóset', prenda: nuevaPrenda });
     } catch (error) {
+        console.error('Error al guardar prenda:', error);
         res.status(500).json({ success: false, message: 'Error al guardar la prenda' });
     }
 };
@@ -49,11 +53,15 @@ exports.actualizarPrenda = async (req, res) => {
             categoria: req.body.categoria,
             color: req.body.color?.toLowerCase()
         };
-        if (req.file) datos.imagen = `/img/${req.file.filename}`;
+
+        if (req.file) {
+            datos.imagen = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+        }
 
         const prenda = await Prenda.findByIdAndUpdate(id, datos, { new: true });
         res.json({ success: true, message: 'Prenda actualizada', prenda });
     } catch (error) {
+        console.error('Error al actualizar prenda:', error);
         res.status(500).json({ success: false, message: 'Error al actualizar prenda' });
     }
 };
