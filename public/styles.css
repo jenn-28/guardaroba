@@ -582,15 +582,6 @@ h1 {
     overflow: hidden;
 }
 
-@media (max-width: 768px) {
-    .window-body {
-        grid-template-columns: 1fr;
-    }
-    .paint-tools-panel, .inventory-sidebar {
-        display: none;
-    }
-}
-
 /* Panel izquierdo de herramientas tipo Paint */
 .paint-tools-panel {
     background: #eceff1;
@@ -1599,49 +1590,6 @@ h1 {
     font-weight: 700;
 }
 
-/* En móvil o pantallas pequeñas desaparecen para no estorbar */
-@media (max-width: 900px) {
-    .bg-side-logo {
-        display: none;
-    }
-}
-
-/* Adaptación a Teléfonos Celulares (Responsivo) */
-@media (max-width: 900px) {
-    #root {
-        grid-template-columns: 1fr;
-        height: auto;
-        min-height: 90vh;
-    }
-
-    .hero-image {
-        display: none; /* Oculta la imagen en teléfonos para priorizar el formulario */
-    }
-
-    body {
-        padding: 10px;
-    }
-
-    .auth-container {
-        padding: 20px;
-    }
-
-}
-
-/* Adaptación a celular: 1 tarjeta por renglón */
-@media (max-width: 768px) {
-    .outfits-grid {
-        grid-template-columns: 1fr; /* 1 tarjeta por renglón en celular */
-        gap: 14px;
-    }
-
-    .outfit-card:not(.expanded) {
-        max-width: 340px;
-        margin: 0 auto;
-    }
-}
-
-
 /* =========================================================
    MODALES TIPO SWEETALERT Y2K / RETRO-OS
    ========================================================= */
@@ -1762,4 +1710,297 @@ h1 {
 @keyframes popInModal {
     from { transform: scale(0.85); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================================
+   RESPONSIVO MÓVIL COMPLETO (PEGAR AL FINAL DE STYLES.CSS)
+   ========================================================= */
+@media (max-width: 900px) {
+    /* 1. Reset general para permitir scroll natural en toda la pantalla */
+    html, body, body.retro-os-body {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        padding: 6px !important;
+        display: block !important;
+    }
+
+    .bg-side-logo {
+        display: none !important;
+    }
+
+    /* 2. Login y Registro (index.html) */
+    #root {
+        grid-template-columns: 1fr !important;
+        height: auto !important;
+        min-height: 90vh !important;
+        width: 100% !important;
+    }
+
+    .hero-image {
+        display: none !important;
+    }
+
+    .auth-container {
+        padding: 20px !important;
+        width: 100% !important;
+    }
+
+    /* 3. Ventana principal Guardaroba_OS */
+    .retro-window {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 95vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: visible !important;
+        margin: 0 auto !important;
+    }
+
+    /* 4. Barra superior de título */
+    .window-header {
+        padding: 10px 8px !important;
+    }
+
+    .window-title {
+        font-size: 13px !important;
+    }
+
+    .win-btn {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 14px !important;
+    }
+
+    /* 5. Menú de navegación con botones grandes (2x2) */
+    .window-menu-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 8px !important;
+    }
+
+    .menu-items-left {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+        width: 100% !important;
+    }
+
+    .menu-link {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 46px !important;
+        font-size: 14px !important;
+        padding: 8px !important;
+        text-align: center !important;
+    }
+
+    .menu-user-info {
+        text-align: center !important;
+        font-size: 13px !important;
+        padding-top: 2px !important;
+    }
+
+    /* 6. Cuerpo principal: 1 columna apilada con scroll libre */
+    .window-body {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* 7. Herramientas de Paint en barra horizontal compacta */
+    .paint-tools-panel {
+        width: 100% !important;
+        height: auto !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 8px !important;
+        border-right: none !important;
+        border-bottom: 2px solid #808080 !important;
+    }
+
+    .tool-box-grid,
+    .color-palette-mini {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        width: auto !important;
+    }
+
+    .tool-btn {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 16px !important;
+    }
+
+    .color-swatch {
+        width: 26px !important;
+        height: 26px !important;
+    }
+
+    /* 8. Área central de visualización (todas las secciones) */
+    .closet-display-area,
+    .closet-display-arena {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 450px !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 14px 10px !important;
+    }
+
+    .closet-display-arena h3,
+    .closet-display-area h3 {
+        font-size: clamp(18px, 5.5vw, 24px) !important;
+        text-align: center !important;
+        word-break: break-word !important;
+        margin-bottom: 14px !important;
+    }
+
+    /* 9. Mi Armario: Carruseles de prendas y botones táctiles */
+    .closet-carrusel {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        gap: 14px !important;
+    }
+
+    .carousel-strip {
+        width: 100% !important;
+        min-height: 230px !important;
+        padding: 10px 6px !important;
+    }
+
+    .clothing-preview-slot {
+        flex: 1 !important;
+        min-height: 200px !important;
+    }
+
+    .clothing-preview-slot img {
+        max-height: 170px !important;
+        width: auto !important;
+        object-fit: contain !important;
+    }
+
+    .carousel-arrow {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        font-size: 18px !important;
+    }
+
+    .vcr-controls-bar {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        padding: 10px 0 !important;
+    }
+
+    .vcr-btn {
+        min-height: 48px !important;
+        padding: 10px 16px !important;
+        font-size: 14px !important;
+    }
+
+    .btn-add-item {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 48px !important;
+        padding: 12px 24px !important;
+        font-size: 15px !important;
+    }
+
+    /* 10. Outfits Favoritos y Mis Prendas: 1 sola tarjeta por fila */
+    .outfits-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        width: 100% !important;
+    }
+
+    .outfit-card,
+    .outfit-card:not(.expanded) {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 14px !important;
+    }
+
+    /* 11. Formularios (Añadir Item y Configuración de Perfil) */
+    .form-add,
+    #profile-settings-form {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group-btns input {
+        min-height: 46px !important;
+        font-size: 16px !important; /* Evita zoom automático en iPhone/Android */
+        width: 100% !important;
+    }
+
+    .upload-box {
+        min-height: 150px !important;
+        padding: 16px !important;
+    }
+
+    .form-buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .btn-submit {
+        width: 100% !important;
+        min-height: 50px !important;
+        font-size: 15px !important;
+    }
+
+    /* 12. Panel derecho INVENTORY -> Abajo con botones grandes */
+    .inventory-sidebar {
+        width: 100% !important;
+        height: auto !important;
+        border-left: none !important;
+        border-top: 2px solid #808080 !important;
+        padding: 12px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .inv-item {
+        min-height: 50px !important;
+        font-size: 15px !important;
+        padding: 12px 14px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    /* 13. Barra inferior de estado */
+    .window-status-bar {
+        flex-direction: column !important;
+        gap: 8px !important;
+        text-align: center !important;
+        padding: 10px !important;
+    }
+
+    .text-logout-btn {
+        min-height: 44px !important;
+        font-size: 14px !important;
+        padding: 8px 16px !important;
+    }
 }
