@@ -1516,17 +1516,6 @@ h1 {
     padding: 4px 0;
 }
 
-/* Cada carrusel visible se reparte el espacio disponible en partes iguales */
-.carousel-strip {
-    flex: 1 1 0;
-    min-height: 0;
-    width: 92%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 16px;
-}
-
 .closet-carrusel .slot-tag,
 .closet-carrusel .slot-actions,
 .closet-carrusel .btn-edit-slot,
@@ -1547,7 +1536,7 @@ h1 {
     min-height: 112px !important;
     max-height: 112px !important;
     padding: 4px 14px !important;
-    display: flex !important;
+    display: flex;
     align-items: center !important;
     justify-content: space-between !important;
 }
@@ -1579,6 +1568,60 @@ h1 {
 .vcr-controls-bar {
     flex-shrink: 0;
     margin-top: 2px;
+}
+
+/* =========================================================
+   SCROLLBAR PERSONALIZADO ESTILO 
+   ========================================================= */
+.closet-display-area::-webkit-scrollbar,
+.closet-display-arena::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+/* Carril de fondo con textura de puntos retro */
+.closet-display-area::-webkit-scrollbar-track,
+.closet-display-arena::-webkit-scrollbar-track {
+    background-color: #f3e5ec;
+    background-image: radial-gradient(#d81b60 1px, transparent 1px);
+    background-size: 4px 4px;
+    border-left: 2px solid #808080;
+}
+
+/* Botón deslizante (Thumb) con relieve 3D estilo Windows 95 */
+.closet-display-area::-webkit-scrollbar-thumb,
+.closet-display-arena::-webkit-scrollbar-thumb {
+    background-color: #f8bbd0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #880e4f;
+    border-bottom: 2px solid #880e4f;
+}
+
+.closet-display-area::-webkit-scrollbar-thumb:hover,
+.closet-display-arena::-webkit-scrollbar-thumb:hover {
+    background-color: #f48fb1;
+}
+
+.closet-display-area::-webkit-scrollbar-thumb:active,
+.closet-display-arena::-webkit-scrollbar-thumb:active {
+    background-color: #d81b60;
+    border-top: 2px solid #880e4f;
+    border-left: 2px solid #880e4f;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+/* Botones de flecha superior e inferior del scroll */
+.closet-display-area::-webkit-scrollbar-button,
+.closet-display-arena::-webkit-scrollbar-button {
+    background-color: #e0e0e0;
+    height: 14px;
+    width: 14px;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
 }
 
 /* =========================================================
