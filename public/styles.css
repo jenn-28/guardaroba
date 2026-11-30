@@ -1536,33 +1536,31 @@ h1 {
 
 /* Franja del carrusel más alta en escritorio */
 .carousel-strip {
-    min-height: 240px !important;
-    padding: 12px 16px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-}
+        width: 100% !important;
+        min-height: 185px !important;
+        padding: 6px 4px !important;
+        gap: 4px !important;
+    }
 
-/* Contenedor de la prenda centrado */
-.clothing-preview-slot {
-    flex: 1 !important;
-    height: 220px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    overflow: hidden !important;
-}
+    .clothing-preview-slot {
+        flex: 1 !important;
+        min-width: 0 !important;
+        height: 170px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
 
-/* Tamaño fijo uniforme para todas las imágenes sin deformarse */
-.clothing-preview-slot img {
-    width: 210px !important;
-    height: 210px !important;
-    object-fit: contain !important;
-    background: #ffffff;
-    border-radius: 6px;
-    padding: 4px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
+    .clothing-preview-slot img {
+        width: 155px !important;
+        height: 155px !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        object-fit: contain !important;
+        background: #ffffff;
+        border-radius: 4px;
+        padding: 2px;
+    }
 
 /* La barra VCR inferior conserva su tamaño fijo sin encogerse */
 .vcr-controls-bar {
