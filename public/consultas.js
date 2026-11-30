@@ -635,13 +635,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const prenda = prendas[indicesCarrusel[categoria]];
 
         slot.innerHTML = `
-            <span class="slot-tag">${prenda.nombre}${etiquetaLimite}</span>
             <div class="item-card-mini" style="position:relative;">
                 <img src="${prenda.imagen}" alt="${prenda.nombre}">
-                <div style="position:absolute; top:2px; right:2px; display:flex; gap:4px;">
-                    <button class="btn-edit-item" title="Editar">✏️</button>
-                    <button class="btn-del-item" title="Eliminar">🗑️</button>
-                </div>
             </div>
         `;
 
