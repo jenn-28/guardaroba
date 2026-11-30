@@ -1527,34 +1527,7 @@ h1 {
     padding: 8px 16px;
 }
 
-/* 1. Asegurar que la ventana principal y su cuerpo tengan alto fijo en escritorio */
-.retro-window {
-    height: 92vh !important;
-    max-height: 92vh !important;
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-}
-
-.window-body {
-    flex: 1 !important;
-    min-height: 0 !important; /* Clave en CSS Grid/Flex para permitir scroll interno */
-    overflow: hidden !important;
-}
-
-/* 2. Activar scroll interno exclusivamente en la columna central */
-.closet-display-area,
-.closet-display-arena {
-    height: 100% !important;
-    max-height: 100% !important;
-    min-height: 0 !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    padding: 8px 12px !important;
-    display: block !important; /* Evita que flex aplaste los elementos al hacer scroll */
-}
-
-/* 3. Ocultar nombre y botones de acción solo dentro de Mi Armario */
+/* Ocultar nombre y botones de acción solo dentro del carrusel de Mi Armario */
 .closet-carrusel .slot-tag,
 .closet-carrusel .slot-actions,
 .closet-carrusel .btn-edit-slot,
@@ -1562,17 +1535,30 @@ h1 {
     display: none !important;
 }
 
-/* 4. Contenedor de las 4 categorías compacto */
+/* Scroll interno únicamente dentro de la columna central (como en Mis Prendas) */
+.closet-display-area,
+.closet-display-arena {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+/* Contenedor de las 4 categorías compacto */
 .closet-carrusel {
     display: flex !important;
     flex-direction: column !important;
-    gap: 6px !important;
+    gap: 5px !important;
     width: 100% !important;
     height: auto !important;
     overflow: visible !important;
 }
 
-/* 5. Franja compacta para ver las 4 prendas juntas */
+/* Franja compacta para que las 4 categorías + AUTO DRESS quepan juntas en pantalla */
 .carousel-strip {
     height: 92px !important;
     min-height: 92px !important;
@@ -1583,6 +1569,7 @@ h1 {
     justify-content: space-between !important;
 }
 
+/* Contenedor interno de la imagen */
 .clothing-preview-slot {
     flex: 1 !important;
     height: 100% !important;
@@ -1594,7 +1581,7 @@ h1 {
     padding: 0 !important;
 }
 
-/* 6. Imagen grande y uniforme sin deformación */
+/* Imagen grande y nítida ocupando casi todo el alto de la franja, tamaño fijo sin deformarse */
 .clothing-preview-slot img {
     width: 135px !important;
     height: 84px !important;
@@ -1607,8 +1594,9 @@ h1 {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
+/* Barra inferior AUTO DRESS compacta */
 .vcr-controls-bar {
-    margin-top: 8px !important;
+    margin-top: 6px !important;
     padding: 4px 8px !important;
 }
 
