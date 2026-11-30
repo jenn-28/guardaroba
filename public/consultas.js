@@ -635,9 +635,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const prenda = prendas[indicesCarrusel[categoria]];
 
         slot.innerHTML = `
-            <div class="item-card-mini" style="position:relative;">
                 <img src="${prenda.imagen}" alt="${prenda.nombre}">
-            </div>
         `;
 
         slot.querySelector('.btn-edit-item').addEventListener('click', () => prepararEdicionPrenda(prenda));

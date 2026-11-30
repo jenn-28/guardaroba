@@ -1527,6 +1527,13 @@ h1 {
     padding: 8px 16px;
 }
 
+.closet-carrusel .slot-tag,
+.closet-carrusel .slot-actions,
+.closet-carrusel .btn-edit-slot,
+.closet-carrusel .btn-delete-slot {
+    display: none !important;
+}
+
 /* Franja del carrusel más alta en escritorio */
 .carousel-strip {
     min-height: 240px !important;
@@ -1536,35 +1543,25 @@ h1 {
     justify-content: space-between !important;
 }
 
-/* El slot interno y la tarjeta crecen proporcionalmente con la caja */
+/* Contenedor de la prenda centrado */
 .clothing-preview-slot {
-    flex: 1;
-    height: 100%;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    flex: 1 !important;
+    height: 220px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
 }
 
-.item-card-mini {
-    flex: 1;
-    width: 100%;
-    min-height: 220px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 32px;
-}
-
-/* La imagen escala dinámicamente según el tamaño de la sección */
-.item-card-mini img {
-    width: 210;
-    height: 210;
-    object-fit: contain;
-    border-radius: 4px;
-    filter: drop-shadow(2px 3px 0px rgba(216, 27, 96, 0.2));
+/* Tamaño fijo uniforme para todas las imágenes sin deformarse */
+.clothing-preview-slot img {
+    width: 210px !important;
+    height: 210px !important;
+    object-fit: contain !important;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 /* La barra VCR inferior conserva su tamaño fijo sin encogerse */
