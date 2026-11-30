@@ -1500,7 +1500,7 @@ h1 {
 /* El área central y el contenedor de carruseles ocupan el 100% del alto */
 .closet-display-area {
     height: 100%;
-    overflow: hidden;
+    overflow: auto;
 }
 
 .closet-carrusel {
@@ -1512,7 +1512,7 @@ h1 {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    overflow: hidden;
+    overflow: visible;
     padding: 4px 0;
 }
 
