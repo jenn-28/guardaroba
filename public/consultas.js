@@ -485,8 +485,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!contenedor) return;
 
         const filtradas = todasLasPrendas.filter(p => {
-            const matchColor = colorFiltroActivo ? p.color === colorFiltroActivo : true;
-            const matchCat = categoriasFiltroGrid.size > 0 ? categoriasFiltroGrid.has(p.categoria) : true;
+            const colorPrenda = (p.color || '').trim().toLowerCase();
+            const colorFiltro = colorFiltroActivo ? colorFiltroActivo.trim().toLowerCase() : null;
+            const matchColor = colorFiltro ? colorPrenda === colorFiltro : true;
+
+            const matchCat = categoriasFiltroGrid.size > 0
+                ? categoriasFiltroGrid.has(p.categoria)
+                : true;
+
             return matchColor && matchCat;
         });
 
@@ -612,45 +618,35 @@ document.addEventListener('DOMContentLoaded', () => {
     function obtenerFiltradas(categoria) {
         return todasLasPrendas.filter(p => {
             const matchCat = p.categoria === categoria;
-            const matchColor = colorFiltroActivo ? p.color === colorFiltroActivo : true;
+            const colorPrenda = (p.color || '').trim().toLowerCase();
+            const colorFiltro = colorFiltroActivo ? colorFiltroActivo.trim().toLowerCase() : null;
+            const matchColor = colorFiltro ? colorPrenda === colorFiltro : true;
             return matchCat && matchColor;
         });
     }
 
     function renderizarCarrusel(categoria) {
         const carrusel = document.querySelector(mapaCarruseles[categoria]);
+        if (!carrusel) return;
         const slot = carrusel.querySelector('.clothing-preview-slot');
         const prendas = obtenerFiltradas(categoria);
 
-        const etiquetaLimite = rolActual === 'guest'
-            ? ` (${contarPrendasPorCategoria(categoria)}/${LIMITE_PRENDAS_INVITADO})`
-            : '';
-
         if (prendas.length === 0) {
-            slot.innerHTML = `<span class="slot-tag">${categoria.toUpperCase()}${etiquetaLimite}</span><div class="item-card-mini">Sin prendas</div>`;
+            const etiquetaLimite = rolActual === 'guest'
+                ? ` (${contarPrendasPorCategoria(categoria)}/${LIMITE_PRENDAS_INVITADO})`
+                : '';
+            const textoVacio = colorFiltroActivo
+                ? 'Sin prendas de este color'
+                : `Sin prendas${etiquetaLimite}`;
+
+            slot.innerHTML = `<div class="item-card-mini" style="font-size:12px; color:#666;">${textoVacio}</div>`;
             return;
         }
 
         if (indicesCarrusel[categoria] >= prendas.length) indicesCarrusel[categoria] = 0;
         const prenda = prendas[indicesCarrusel[categoria]];
 
-        slot.innerHTML = `
-                <img src="${prenda.imagen}" alt="${prenda.nombre}">
-        `;
-
-        slot.querySelector('.btn-edit-item').addEventListener('click', () => prepararEdicionPrenda(prenda));
-
-        // MODAL PERSONALIZADO: Eliminar prenda desde Mi Armario
-        slot.querySelector('.btn-del-item').addEventListener('click', async () => {
-            const confirmado = await mostrarConfirmacionY2K({
-                titulo: '¿Eliminar prenda?',
-                texto: `Se borrará "${prenda.nombre}" de tu guardarropa.`,
-                icono: '🗑️',
-                textoConfirmar: 'Sí, eliminar',
-                textoCancelar: 'Conservar'
-            });
-            if (confirmado) eliminarPrendaDB(prenda._id);
-        });
+        slot.innerHTML = `<img src="${prenda.imagen}" alt="${prenda.nombre}">`;
     }
 
     function configurarFlechasCarrusel() {
