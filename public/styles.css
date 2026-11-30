@@ -1527,32 +1527,50 @@ h1 {
     padding: 8px 16px;
 }
 
+/* Ocultar nombre y botones de acción solo dentro del carrusel de Mi Armario */
 .closet-carrusel .slot-tag,
 .closet-carrusel .slot-actions,
 .closet-carrusel .btn-edit-slot,
 .closet-carrusel .btn-delete-slot {
     display: none !important;
 }
-/* El contenedor de los 4 carruseles se reparte el espacio disponible */
-.closet-carrusel {
+
+/* Scroll interno únicamente dentro de la columna central (como en Mis Prendas) */
+.closet-display-area,
+.closet-display-arena {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 12px !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
-    gap: 6px !important;
 }
 
-/* Franja del carrusel más alta en escritorio */
+/* Contenedor de las 4 categorías compacto */
+.closet-carrusel {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* Franja compacta para que las 4 categorías + AUTO DRESS quepan juntas en pantalla */
 .carousel-strip {
-    height: 112px !important;
-    min-height: 112px !important;
-    max-height: 112px !important;
-    padding: 4px 14px !important;
+    height: 92px !important;
+    min-height: 92px !important;
+    max-height: 92px !important;
+    padding: 3px 12px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
 }
 
-    .clothing-preview-slot {
+/* Contenedor interno de la imagen */
+.clothing-preview-slot {
     flex: 1 !important;
     height: 100% !important;
     max-width: none !important;
@@ -1563,9 +1581,10 @@ h1 {
     padding: 0 !important;
 }
 
-    .clothing-preview-slot img {
-    width: 160px !important;
-    height: 100px !important;
+/* Imagen grande y nítida ocupando casi todo el alto de la franja, tamaño fijo sin deformarse */
+.clothing-preview-slot img {
+    width: 135px !important;
+    height: 84px !important;
     max-width: none !important;
     max-height: none !important;
     object-fit: contain !important;
@@ -1575,10 +1594,10 @@ h1 {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
-/* La barra VCR inferior conserva su tamaño fijo sin encogerse */
+/* Barra inferior AUTO DRESS compacta */
 .vcr-controls-bar {
-    flex-shrink: 0;
-    margin-top: 2px;
+    margin-top: 6px !important;
+    padding: 4px 8px !important;
 }
 
 /* =========================================================
