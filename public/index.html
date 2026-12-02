@@ -9,7 +9,7 @@
 </head>
 <body>
     <div id="root">
-        <!-- Columna Izquierda: Formulario e Información -->
+        <!--Formulario e Información -->
         <main class="auth-container">
             <header class="header">
                 <div class="logo">
@@ -23,7 +23,7 @@
             </header>
 
             <div class="content-body">
-                <!-- Textos Intro -->
+                <!-- Textos -->
                 <div class="intro-register active-intro">
                     <p class="subtitle">TU ARMARIO, EN ORDEN</p>
                     <h1>Crea tu guardarropa.</h1>
@@ -36,7 +36,7 @@
                     <p class="description">Entra para seguir organizando tus prendas y creando nuevos looks.</p>
                 </div>
 
-                <!-- Selector estilo Pastilla (Pill) -->
+                <!-- Selector -->
                 <div class="tab-container">
                     <button class="tab-btn active" data-target="register">Crear cuenta</button>
                     <button class="tab-btn" data-target="login">Iniciar sesión</button>
@@ -57,12 +57,12 @@
                         <div class="password-wrapper">
                             <input type="password" id="new_password" placeholder="Ingresa una contraseña de al menos 6 caracteres" required>
                             <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar u ocultar contraseña">
-                                <!-- Ícono Ojo Abierto (Visible por defecto) -->
+                                <!-- Ícono Ojo Abierto-->
                                 <svg class="eye-icon eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                                     <circle cx="12" cy="12" r="3"></circle>
                                 </svg>
-                                <!-- Ícono Ojo Cerrado (Oculto por defecto) -->
+                                <!-- Ícono Ojo Cerrado -->
                                 <svg class="eye-icon eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
                                     <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
                                     <line x1="1" y1="1" x2="23" y2="23"></line>
@@ -70,16 +70,8 @@
                             </button>
                         </div>
                     </div>
-                    
-                    <!---div class="terms-group">
-                        <input type="checkbox" id="terms" required>
-                        <label for="terms">Acepto los <a href="#">términos</a> y la <a href="#">política de privacidad</a>.</label>
-                    </div--->
-
                     <button type="submit" class="submit-btn">Crear mi guardarropa</button>
-
                     <div class="divider"><span>o continúa con</span></div>
-                    
                     <button type="button" id="btn-guest-mode" class="btn-google">
                         <span>👗</span> Entrar como Invitado (Modo Prueba)
                     </button>
@@ -119,12 +111,7 @@
                 <span>&copy; 2026 Guardaroba</span>
             </footer>
         </main>
-
-        <!-- Columna Derecha: Imagen destacada (se oculta en dispositivos móviles) -->
         <aside class="hero-image">
-            <!---div class="testimonial-card">
-                <h4>Crea y guarda todos los estilos que se te ocurran</h4>
-            </div--->
         </aside>
     </div>
     <!-- Contenedor para notificaciones flotantes -->

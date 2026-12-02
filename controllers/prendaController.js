@@ -71,22 +71,39 @@ exports.eliminarPrenda = async (req, res) => {
     try {
         const { id } = req.params;
 
-        const prendaEliminada = await Prenda.findByIdAndDelete(id);
-        if (!prendaEliminada) {
-            return res.status(404).json({ success: false, message: 'Prenda no encontrada' });
+        // 1. Validar que el ID tenga formato válido de MongoDB ObjectId
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ success: false, message: 'ID de prenda no válido' });
         }
 
-        const idObjeto = mongoose.Types.ObjectId.isValid(id) ? new mongoose.Types.ObjectId(id) : id;
+        // 2. Validar propiedad (IDOR) si se recibe userId por query o body
+        const userId = req.query.userId || req.body?.userId;
+        if (userId && !mongoose.Types.ObjectId.isValid(userId)) {
+            return res.status(400).json({ success: false, message: 'ID de usuario no válido' });
+        }
 
-        // 1. Elimina cualquier outfit que contenga esta prenda (en 'items' o 'prendas', como ObjectId o String)
+        const filtroPrenda = userId ? { _id: id, usuario: userId } : { _id: id };
+
+        const prendaEliminada = await Prenda.findOneAndDelete(filtroPrenda);
+        if (!prendaEliminada) {
+            return res.status(404).json({
+                success: false,
+                message: 'Prenda no encontrada o no tienes permisos para eliminarla'
+            });
+        }
+
+        const idObjeto = new mongoose.Types.ObjectId(id);
+
+        // 3. Elimina cualquier outfit DEL MISMO USUARIO que contenga esta prenda
         const resultadoOutfits = await Outfit.deleteMany({
+            usuario: prendaEliminada.usuario,
             $or: [
                 { items: { $in: [id, idObjeto] } },
                 { prendas: { $in: [id, idObjeto] } }
             ]
         });
 
-        // 2. Limpia también outfits huérfanos que ya no tengan prendas válidas
+        // 4. Limpia también outfits huérfanos del usuario que ya no tengan prendas válidas
         const todosOutfits = await Outfit.find({ usuario: prendaEliminada.usuario }).populate('items');
         let huerfanosBorrados = 0;
         for (const out of todosOutfits) {

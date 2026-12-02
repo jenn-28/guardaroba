@@ -926,14 +926,33 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     function configurarLogout() {
         const logoutAction = () => {
+            if (!confirm('¿Deseas cerrar la sesión?')) return;
+
             localStorage.removeItem('token');
             localStorage.removeItem('user');
             sessionStorage.removeItem('guestMode');
             todasLasPrendas = [];
             window.location.href = '/index.html';
         };
+
         document.getElementById('logout-btn')?.addEventListener('click', logoutAction);
         document.getElementById('logout-btn-footer')?.addEventListener('click', logoutAction);
+
+        // Botón Minimizar (🗕): Abortar acción actual y volver al inicio
+        document.getElementById('minimize-btn')?.addEventListener('click', () => {
+            // 1. Cerrar cualquier modal o formulario emergente abierto
+            document.querySelectorAll('.modal, .modal-overlay, [id*="modal"]').forEach(modal => {
+                modal.style.display = 'none';
+                modal.classList.remove('active', 'show');
+            });
+
+            // 2. Reiniciar formularios en curso
+            document.querySelectorAll('form').forEach(form => form.reset());
+
+            // 3. Regresar a la vista principal / inicio (desplazamiento arriba y limpieza de hash)
+            window.location.hash = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
     }
 
     function mostrarConfirmacionY2K({

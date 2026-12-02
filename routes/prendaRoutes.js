@@ -7,8 +7,18 @@ const prendaController = require('../controllers/prendaController');
 // Guardar en memoria RAM en lugar de carpeta física (evita que Render borre las fotos)
 const storage = multer.memoryStorage();
 const upload = multer({
-    storage,
-    limits: { fileSize: 5 * 1024 * 1024 } // Máximo 5 MB por imagen
+    storage: multer.memoryStorage(),
+    limits: {
+        fileSize: 5 * 1024 * 1024 // Límite máximo de 5 MB por imagen
+    },
+    fileFilter: (req, file, cb) => {
+        const tiposPermitidos = ['image/jpeg', 'image/png', 'image/webp', 'image/jpg'];
+        if (tiposPermitidos.includes(file.mimetype)) {
+            cb(null, true);
+        } else {
+            cb(new Error('Formato no válido. Solo se permiten imágenes JPG, PNG o WEBP.'), false);
+        }
+    }
 });
 
 router.get('/', prendaController.obtenerPrendas);
