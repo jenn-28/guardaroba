@@ -925,9 +925,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 8. LOGOUT, MODALES Y NOTIFICACIONES
     // ==========================================
     function configurarLogout() {
-        const modalLogout = document.getElementById('modal-confirmar-logout');
+        const logoutModal = document.getElementById('logout-confirm-modal');
 
-        const ejecutarCierreSesion = () => {
+        const ejecutarLogout = () => {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
             sessionStorage.removeItem('guestMode');
@@ -937,49 +937,66 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const abrirConfirmacionLogout = (e) => {
             if (e) e.preventDefault();
-            if (modalLogout) {
-                modalLogout.style.display = 'flex';
-            } else if (confirm('¿Deseas cerrar la sesión?')) {
-                ejecutarCierreSesion();
+            if (logoutModal) {
+                logoutModal.style.display = 'flex';
             }
         };
 
         const cerrarConfirmacionLogout = () => {
-            if (modalLogout) modalLogout.style.display = 'none';
+            if (logoutModal) logoutModal.style.display = 'none';
         };
 
-        // Botones que disparan la confirmación de salida
+        // Eventos de cierre de sesión
         document.getElementById('logout-btn')?.addEventListener('click', abrirConfirmacionLogout);
         document.getElementById('logout-btn-footer')?.addEventListener('click', abrirConfirmacionLogout);
+        document.getElementById('confirm-logout-yes')?.addEventListener('click', ejecutarLogout);
+        document.getElementById('confirm-logout-no')?.addEventListener('click', cerrarConfirmacionLogout);
+        document.getElementById('close-logout-modal')?.addEventListener('click', cerrarConfirmacionLogout);
 
-        // Botones dentro del modal retro
-        document.getElementById('btn-confirmar-salida')?.addEventListener('click', ejecutarCierreSesion);
-        document.getElementById('btn-cancelar-salida')?.addEventListener('click', cerrarConfirmacionLogout);
-        document.getElementById('cerrar-modal-logout')?.addEventListener('click', cerrarConfirmacionLogout);
+        // Botón Minimizar (🗕): Cancela acción en curso (si hay formulario/modal) y vuelve a "Mi Armario"
+        document.getElementById('minimize-btn')?.addEventListener('click', (e) => {
+            e.preventDefault();
 
-        // Botón Minimizar (🗕): Funciona con .minimize-btn o automáticamente con el primer .win-btn de .window-controls
-        const botonesMinimizar = document.querySelectorAll('.minimize-btn, #minimize-btn, .window-controls .win-btn:first-child');
-        
-        botonesMinimizar.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
+            const viewAddItem = document.getElementById('view-addItem');
+            const viewConfig = document.getElementById('view-configuracion');
+            const modalesAbiertos = Array.from(document.querySelectorAll('.modal, .modal-overlay')).filter(
+                m => m.style.display !== 'none' && m.style.display !== ''
+            );
 
-                // 1. Cerrar cualquier modal abierto (incluyendo el de logout, edición o agregar prenda)
-                document.querySelectorAll('.modal, .modal-overlay, [id*="modal"]').forEach(modal => {
-                    modal.style.display = 'none';
-                    modal.classList.remove('active', 'show');
-                });
+            // Verificar si el usuario estaba en un formulario o acción en curso
+            const estabaEnFormulario =
+                (viewAddItem && viewAddItem.style.display !== 'none') ||
+                (viewConfig && viewConfig.style.display !== 'none') ||
+                modalesAbiertos.length > 0;
 
-                // 2. Limpiar formularios en curso y cancelar modos de edición
-                document.querySelectorAll('form').forEach(form => form.reset());
+            if (estabaEnFormulario) {
+                // Limpiar formularios y vista previa de imagen
+                document.getElementById('add-item-form')?.reset();
+                document.getElementById('profile-settings-form')?.reset();
 
-                // 3. Si tienes pestañas de navegación (ej. Inicio / Clóset / Outfits), activa la primera pestaña
-                const primerTab = document.querySelector('.nav-btn, .tab-btn, [data-tab]');
-                if (primerTab) primerTab.click();
+                const preview = document.getElementById('imagePreview');
+                const uploadContent = document.getElementById('uploadContent');
+                if (preview) {
+                    preview.src = '';
+                    preview.classList.add('hidden');
+                }
+                if (uploadContent) {
+                    uploadContent.classList.remove('hidden');
+                }
 
-                // 4. Volver arriba al inicio
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
+                // Cerrar modales abiertos
+                modalesAbiertos.forEach(m => (m.style.display = 'none'));
+                if (viewAddItem) viewAddItem.style.display = 'none';
+
+                // Mostrar notificación personalizada de cancelación
+                showNotification('Operación cancelada', 'error');
+            }
+
+            // Activar la opción "Mi Armario" del menú exactamente como si el usuario hiciera clic en ella
+            const linkArmario = document.querySelector('.menu-link[data-view="armario"]');
+            if (linkArmario) {
+                linkArmario.click();
+            }
         });
     }
 
