@@ -925,7 +925,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 8. LOGOUT, MODALES Y NOTIFICACIONES
     // ==========================================
     function configurarLogout() {
-        const logoutModal = document.getElementById('logout-confirm-modal');
+        const logoutModal = document.getElementById('modal-logout-confirmar');
 
         const ejecutarLogout = () => {
             localStorage.removeItem('token');
