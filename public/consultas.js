@@ -925,9 +925,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 8. LOGOUT, MODALES Y NOTIFICACIONES
     // ==========================================
     function configurarLogout() {
-        const logoutAction = () => {
-            if (!confirm('¿Deseas cerrar la sesión?')) return;
+        const modalLogout = document.getElementById('modal-confirmar-logout');
 
+        const ejecutarCierreSesion = () => {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
             sessionStorage.removeItem('guestMode');
@@ -935,23 +935,51 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = '/index.html';
         };
 
-        document.getElementById('logout-btn')?.addEventListener('click', logoutAction);
-        document.getElementById('logout-btn-footer')?.addEventListener('click', logoutAction);
+        const abrirConfirmacionLogout = (e) => {
+            if (e) e.preventDefault();
+            if (modalLogout) {
+                modalLogout.style.display = 'flex';
+            } else if (confirm('¿Deseas cerrar la sesión?')) {
+                ejecutarCierreSesion();
+            }
+        };
 
-        // Botón Minimizar (🗕): Abortar acción actual y volver al inicio
-        document.getElementById('minimize-btn')?.addEventListener('click', () => {
-            // 1. Cerrar cualquier modal o formulario emergente abierto
-            document.querySelectorAll('.modal, .modal-overlay, [id*="modal"]').forEach(modal => {
-                modal.style.display = 'none';
-                modal.classList.remove('active', 'show');
+        const cerrarConfirmacionLogout = () => {
+            if (modalLogout) modalLogout.style.display = 'none';
+        };
+
+        // Botones que disparan la confirmación de salida
+        document.getElementById('logout-btn')?.addEventListener('click', abrirConfirmacionLogout);
+        document.getElementById('logout-btn-footer')?.addEventListener('click', abrirConfirmacionLogout);
+
+        // Botones dentro del modal retro
+        document.getElementById('btn-confirmar-salida')?.addEventListener('click', ejecutarCierreSesion);
+        document.getElementById('btn-cancelar-salida')?.addEventListener('click', cerrarConfirmacionLogout);
+        document.getElementById('cerrar-modal-logout')?.addEventListener('click', cerrarConfirmacionLogout);
+
+        // Botón Minimizar (🗕): Funciona con .minimize-btn o automáticamente con el primer .win-btn de .window-controls
+        const botonesMinimizar = document.querySelectorAll('.minimize-btn, #minimize-btn, .window-controls .win-btn:first-child');
+        
+        botonesMinimizar.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // 1. Cerrar cualquier modal abierto (incluyendo el de logout, edición o agregar prenda)
+                document.querySelectorAll('.modal, .modal-overlay, [id*="modal"]').forEach(modal => {
+                    modal.style.display = 'none';
+                    modal.classList.remove('active', 'show');
+                });
+
+                // 2. Limpiar formularios en curso y cancelar modos de edición
+                document.querySelectorAll('form').forEach(form => form.reset());
+
+                // 3. Si tienes pestañas de navegación (ej. Inicio / Clóset / Outfits), activa la primera pestaña
+                const primerTab = document.querySelector('.nav-btn, .tab-btn, [data-tab]');
+                if (primerTab) primerTab.click();
+
+                // 4. Volver arriba al inicio
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
-
-            // 2. Reiniciar formularios en curso
-            document.querySelectorAll('form').forEach(form => form.reset());
-
-            // 3. Regresar a la vista principal / inicio (desplazamiento arriba y limpieza de hash)
-            window.location.hash = '';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 

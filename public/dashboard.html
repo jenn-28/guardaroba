@@ -231,6 +231,23 @@
 
     <div id="toast-container" class="toast-container"></div>
     <div id="toast-container" class="toast-container"></div>
+
+    <div id="modal-confirmar-logout" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+    <div style="background:#f4e4ec; border:2px solid #8b1e4d; box-shadow:4px 4px 0 #4a0e28; width:320px; font-family:inherit;">
+        <div style="background:#9e1b52; color:#fff; padding:6px 10px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+            <span>Guardaroba - Sesión</span>
+            <button type="button" id="cerrar-modal-logout" style="background:#e06c75; border:1px solid #fff; color:#fff; cursor:pointer; font-weight:bold;">✕</button>
+        </div>
+        <div style="padding:20px; text-align:center; color:#333;">
+            <p style="margin:0 0 18px 0; font-weight:bold;">¿Deseas cerrar la sesión?</p>
+            <div style="display:flex; gap:12px; justify-content:center;">
+                <button type="button" id="btn-confirmar-salida" style="background:#9e1b52; color:#fff; border:2px outset #fff; padding:6px 18px; cursor:pointer; font-weight:bold;">Sí, salir</button>
+                <button type="button" id="btn-cancelar-salida" style="background:#dcdcdc; color:#222; border:2px outset #fff; padding:6px 18px; cursor:pointer; font-weight:bold;">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="consultas.js"></script>
 </body>
 </html>
