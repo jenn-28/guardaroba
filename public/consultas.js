@@ -949,8 +949,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Eventos de cierre de sesión
         document.getElementById('logout-btn')?.addEventListener('click', abrirConfirmacionLogout);
         document.getElementById('logout-btn-footer')?.addEventListener('click', abrirConfirmacionLogout);
-        document.getElementById('confirm-logout-yes')?.addEventListener('click', ejecutarLogout);
-        document.getElementById('confirm-logout-no')?.addEventListener('click', cerrarConfirmacionLogout);
+        document.getElementById('btn-confirmar-salida')?.addEventListener('click', ejecutarLogout);
+        document.getElementById('btn-cancelar-salida')?.addEventListener('click', cerrarConfirmacionLogout);
         document.getElementById('close-logout-modal')?.addEventListener('click', cerrarConfirmacionLogout);
 
         // Botón Minimizar (🗕): Cancela acción en curso (si hay formulario/modal) y vuelve a "Mi Armario"
